@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-size: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 16px 60px;
+}
+ 
+/* ── Header ────────────────────────────────────────────── */
+header {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #000000;
+}
+
+header p {
+  color: #666666;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ── Card principale ───────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: #f5f5f5;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 36px 32px 40px;
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: #000000;
+}
+
+/* ── Cercle horloge + minuteur ─────────────────────────── */
+.clock-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.clock-outer {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+/* SVG ring de progression */
+.clock-outer svg {
+  position: absolute;
+  top: 0; left: 0;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #cccccc;
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 534;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s ease;
+}
+ 
+.ring-progress.paused {
+  stroke: #999999;
+}
+ 
+/* Affichage intérieur du cercle */
+.clock-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+ 
+#display-time {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+ 
+#display-time.running { color: #000000; }
+#display-time.paused  { color: #999999; }
+#display-time.done    { color: #333333; }
+ 
+.real-clock {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.72rem;
+  color: #666666;
+  letter-spacing: 0.1em;
+}
+ 
+#clock-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #666666;
+}
+ 
+/* ── Formulaire ────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+ 
+label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #666666;
+}
+ 
+input[type="text"],
+input[type="number"] {
+  background: #e0e0e0;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  color: #000000;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+ 
+input:focus {
+  border-color: #000000;
+}
+ 
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+ 
+/* ── Lignes de boutons ─────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+ 
+.btn-row + .btn-row { margin-top: 10px; }
+ 
+/* Base bouton */
+.btn {
+  flex: 1;
+  min-width: 80px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+}
+ 
+.btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+ 
+/* Variantes */
+.btn-start {
+  background: #000000;
+  color: #ffffff;
+}
+.btn-start:hover:not(:disabled) { background: #333333; }
+
+.btn-pause {
+  background: #999999;
+  color: #ffffff;
+}
+.btn-pause:hover:not(:disabled) { background: #666666; }
+
+.btn-resume {
+  background: #666666;
+  color: #ffffff;
+}
+.btn-resume:hover:not(:disabled) { background: #666666; }
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #666666;
+  color: #666666;
+}
+.btn-reset:hover:not(:disabled) { border-color: #000000; color: #000000; }
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid #666666;
+  color: #666666;
+}
+.btn-cancel:hover:not(:disabled) { background: #e0e0e0; }
+
+.btn-done {
+  background: #333333;
+  color: #ffffff;
+}
+.btn-done:hover:not(:disabled) { background: #666666; }
+
+.btn-history {
+  background: transparent;
+  border: 1px solid #000000;
+  color: #000000;
+}
+.btn-history:hover { background: rgba(0,0,0,0.1); }
+ 
+/* ── Divider ───────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid #cccccc;
+  margin: 20px 0;
+}
+ 
+/* ── Notification toast ────────────────────────────────── */
+#toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: #f5f5f5;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 14px 22px;
+  color: #000000;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.4s;
+  opacity: 0;
+  z-index: 9999;
+}
+
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#toast.error { border-color: #666666; }
+#toast.success { border-color: #333333; }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 8000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 16px;
+}
+ 
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+ 
+.modal {
+  background: #f5f5f5;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+}
+ 
+.modal-overlay.open .modal { transform: translateY(0); }
+ 
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.modal-header h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  color: #000000;
+  letter-spacing: 0.1em;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #666666;
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: #000000; }
+}
+ 
+/* Table historique */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+ 
+thead th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #666666;
+  border-bottom: 1px solid #cccccc;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.15s;
+}
+
+tbody tr:hover { background: rgba(0,0,0,0.05); }
+
+tbody td {
+  padding: 10px 12px;
+  color: #000000;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+ 
+.badge.done    { background: rgba(51,51,51,0.15); color: #333333; }
+.badge.undone  { background: rgba(102,102,102,0.15);  color: #666666; }
+ 
+.empty-state {
+  text-align: center;
+  color: #666666;
+  padding: 40px 20px;
+  font-size: 0.9rem;
+}
+ 
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card { padding: 24px 16px 28px; }
+  .btn  { font-size: 0.75rem; padding: 9px 6px; }
